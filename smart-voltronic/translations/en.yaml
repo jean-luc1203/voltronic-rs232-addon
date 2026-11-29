@@ -1,75 +1,123 @@
 configuration:
   inv1_link:
     name: "Inverter 1 connection type"
-    description: "Select 'serial' for a direct USB RS232 connection or 'gateway' for a TCP/IP network gateway connection (Elfin, USR, etc.)."
+    description: "Select 'serial' for a direct USB/RS232 connection, 'gateway' for a TCP/IP network gateway (Elfin, USR, etc.), 'esp32' for a Voltronic ESP32-S3 or 'disabled' if this inverter is not used."
 
   inv1_serial_port:
     name: "Inverter 1 serial port"
-    description: "Home Assistant serial device path for inverter 1. Example: /dev/serial/by-id/usb-FTDI..."
+    description: "Home Assistant serial device path for inverter 1. Example: /dev/serial/by-id/usb-FTDI... Used only in 'serial' mode."
 
   inv1_gateway_host:
     name: "Inverter 1 gateway IP"
-    description: "IP address of the TCP/IP gateway connected to inverter 1. Leave empty when using a serial connection."
+    description: "IP address of the TCP/IP gateway connected to inverter 1. Used only in 'gateway' mode."
 
   inv1_gateway_port:
     name: "Inverter 1 gateway port"
-    description: "TCP port used by the gateway. Usually 8899."
+    description: "TCP port used by the gateway. Usually 8899. Used only in 'gateway' mode."
+
+  inv1_esp_host:
+    name: "Inverter 1 ESP32 IP address or hostname"
+    description: "Local IP address or hostname of the ESP32-S3 connected to inverter 1. A DHCP reservation is recommended when using an IP address. Used only in 'esp32' mode."
+
+  inv1_esp_port:
+    name: "Inverter 1 ESP32 port"
+    description: "HTTP port used by the Voltronic ESP32-S3 firmware. Default: 18081. Used only in 'esp32' mode."
+
+  inv1_esp_code:
+    name: "Inverter 1 ESP32 access code"
+    description: "Private code of 8 to 32 characters selected when flashing the ESP32. Enter exactly the same code. Used only in 'esp32' mode."
+
+  inv1_esp_write_enabled:
+    name: "Enable inverter 1 ESP32 writes"
+    description: "Allows supported settings to be changed via Home Assistant. Disabled by default: read-only. Check communication before enabling this option. Used only in 'esp32' mode."
 
   inv1_display_mode:
     name: "Inverter 1 display mode"
-    description: "Use 'modern' for recent firmware. Select legacy mode only for older models requiring specific compatibility."
+    description: "Use 'modern' for recent firmware. Select 'legacy_usb_sub_sbu' only for older models requiring this compatibility."
 
   inv1_output_priority_2choices:
-    name: "2-choice output priority mode"
-    description: "Enable only if your inverter supports only 2 output priority options."
+    name: "2-choice output priority mode (inverter 1)"
+    description: "Enable only if your inverter supports only 2 output priority options. Check compatibility in ESP32 mode."
 
   inv2_link:
     name: "Inverter 2 connection type"
-    description: "Select 'serial' for a direct USB RS232 connection or 'gateway' for a TCP/IP network gateway connection."
+    description: "Select 'serial' for a direct USB/RS232 connection, 'gateway' for a TCP/IP network gateway (Elfin, USR, etc.), 'esp32' for a Voltronic ESP32-S3 or 'disabled' if this inverter is not used."
 
   inv2_serial_port:
     name: "Inverter 2 serial port"
-    description: "Home Assistant serial device path for inverter 2."
+    description: "Home Assistant serial device path for inverter 2. Example: /dev/serial/by-id/usb-FTDI... Used only in 'serial' mode."
 
   inv2_gateway_host:
     name: "Inverter 2 gateway IP"
-    description: "IP address of the TCP/IP gateway connected to inverter 2."
+    description: "IP address of the TCP/IP gateway connected to inverter 2. Used only in 'gateway' mode."
 
   inv2_gateway_port:
     name: "Inverter 2 gateway port"
-    description: "TCP port used by the gateway. Usually 8899."
+    description: "TCP port used by the gateway. Usually 8899. Used only in 'gateway' mode."
+
+  inv2_esp_host:
+    name: "Inverter 2 ESP32 IP address or hostname"
+    description: "Local IP address or hostname of the ESP32-S3 connected to inverter 2. A DHCP reservation is recommended when using an IP address. Used only in 'esp32' mode."
+
+  inv2_esp_port:
+    name: "Inverter 2 ESP32 port"
+    description: "HTTP port used by the Voltronic ESP32-S3 firmware. Default: 18081. Used only in 'esp32' mode."
+
+  inv2_esp_code:
+    name: "Inverter 2 ESP32 access code"
+    description: "Private code of 8 to 32 characters selected when flashing the ESP32. Enter exactly the same code. Used only in 'esp32' mode."
+
+  inv2_esp_write_enabled:
+    name: "Enable inverter 2 ESP32 writes"
+    description: "Allows supported settings to be changed via Home Assistant. Disabled by default: read-only. Check communication before enabling this option. Used only in 'esp32' mode."
 
   inv2_display_mode:
     name: "Inverter 2 display mode"
-    description: "Recommended operating mode for inverter 2. Use 'modern' unless specific compatibility requires otherwise."
+    description: "Use 'modern' for recent firmware. Select 'legacy_usb_sub_sbu' only for older models requiring this compatibility."
 
   inv2_output_priority_2choices:
-    name: "2-choice output priority mode"
-    description: "Enable only for inverter models limited to two output priority options."
+    name: "2-choice output priority mode (inverter 2)"
+    description: "Enable only if your inverter supports only 2 output priority options. Check compatibility in ESP32 mode."
 
   inv3_link:
     name: "Inverter 3 connection type"
-    description: "Select 'serial' for a direct USB RS232 connection or 'gateway' for a TCP/IP network gateway connection."
+    description: "Select 'serial' for a direct USB/RS232 connection, 'gateway' for a TCP/IP network gateway (Elfin, USR, etc.), 'esp32' for a Voltronic ESP32-S3 or 'disabled' if this inverter is not used."
 
   inv3_serial_port:
     name: "Inverter 3 serial port"
-    description: "Home Assistant serial device path for inverter 3."
+    description: "Home Assistant serial device path for inverter 3. Example: /dev/serial/by-id/usb-FTDI... Used only in 'serial' mode."
 
   inv3_gateway_host:
     name: "Inverter 3 gateway IP"
-    description: "IP address of the TCP/IP gateway connected to inverter 3."
+    description: "IP address of the TCP/IP gateway connected to inverter 3. Used only in 'gateway' mode."
 
   inv3_gateway_port:
     name: "Inverter 3 gateway port"
-    description: "TCP port used by the gateway. Usually 8899."
+    description: "TCP port used by the gateway. Usually 8899. Used only in 'gateway' mode."
+
+  inv3_esp_host:
+    name: "Inverter 3 ESP32 IP address or hostname"
+    description: "Local IP address or hostname of the ESP32-S3 connected to inverter 3. A DHCP reservation is recommended when using an IP address. Used only in 'esp32' mode."
+
+  inv3_esp_port:
+    name: "Inverter 3 ESP32 port"
+    description: "HTTP port used by the Voltronic ESP32-S3 firmware. Default: 18081. Used only in 'esp32' mode."
+
+  inv3_esp_code:
+    name: "Inverter 3 ESP32 access code"
+    description: "Private code of 8 to 32 characters selected when flashing the ESP32. Enter exactly the same code. Used only in 'esp32' mode."
+
+  inv3_esp_write_enabled:
+    name: "Enable inverter 3 ESP32 writes"
+    description: "Allows supported settings to be changed via Home Assistant. Disabled by default: read-only. Check communication before enabling this option. Used only in 'esp32' mode."
 
   inv3_display_mode:
     name: "Inverter 3 display mode"
-    description: "Recommended operating mode for inverter 3. Use 'modern' unless specific compatibility requires otherwise."
+    description: "Use 'modern' for recent firmware. Select 'legacy_usb_sub_sbu' only for older models requiring this compatibility."
 
   inv3_output_priority_2choices:
-    name: "2-choice output priority mode"
-    description: "Enable only for inverter models limited to two output priority options."
+    name: "2-choice output priority mode (inverter 3)"
+    description: "Enable only if your inverter supports only 2 output priority options. Check compatibility in ESP32 mode."
 
   battery_section:
     name: "────────── BATTERY ──────────"
@@ -91,11 +139,11 @@ configuration:
 
   mqtt_user:
     name: "MQTT username"
-    description: "MQTT username if broker authentication is enabled."
+    description: "MQTT username. Required to start this add-on."
 
   mqtt_pass:
     name: "MQTT password"
-    description: "Password associated with the MQTT username."
+    description: "Password associated with the MQTT username. Required to start this add-on."
 
   premium_section:
     name: "────────── PREMIUM ──────────"
