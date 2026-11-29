@@ -1,3 +1,64 @@
+# 🚀 Smart Voltronic 2.1.0 — A New Era Begins!
+
+A major update bringing new connectivity options, improved reliability and the beginning of a larger Smart Energy ecosystem.
+
+## 📡 New ESP32-S3 Wi-Fi Support
+
+- Three connection methods: **Serial, Gateway and ESP32-S3**.
+- Independent configuration for up to three inverters.
+- Dedicated Voltronic firmware with monitoring and parameter management.
+- Windows flasher with **precompiled firmware already included**.
+- Dual OTA support for future firmware updates.
+
+[📥 Download the Windows Flasher](https://github.com/tapion69/smart-energy-android/releases/download/flasher-voltronic-v0.3.10/SmartEnergyFlasher.exe)
+
+Existing Serial and Gateway installations remain supported.
+
+## ⚡ Major Reliability Improvements
+
+- Priority handling of parameter changes over polling.
+- FIFO command management for more reliable automations.
+- Improved command learning and verification.
+- Persistent ESP32 command queue: 5 transactions per inverter, valid for up to 60 minutes.
+- Improved Voltronic Doctor with ESP32 communication diagnostics.
+- New option to disable unused inverters.
+
+## 📚 Redesigned Documentation
+
+- Completely redesigned English and French documentation.
+- Dedicated illustrated installation guides for Serial, Gateway and ESP32-S3.
+- Updated configuration translations.
+
+## 📱 Coming Soon — Smart Energy Android
+
+**Your energy system, directly in your pocket!**
+
+Our upcoming Android application will bring together:
+
+- Voltronic inverter and JK BMS monitoring.
+- Real-time energy dashboards.
+- Inverter parameter management.
+- Local Wi-Fi and remote VPN access.
+- Automatic device discovery.
+- OTA firmware updates.
+- Operation with or without Home Assistant.
+
+The application is currently under development and validation. Stay tuned!
+
+## ⚠️ Important
+
+ESP32 support is currently in beta. Back up your installation before updating and verify your critical automations after installation.
+
+## ❤️ Thank You!
+
+Thank you to everyone supporting, testing and contributing to Smart Voltronic.
+
+[☕ Support development on Ko-fi](https://ko-fi.com/tapion69) · [💬 Join our Discord community](https://discord.gg/nwVmvxYJa5)
+
+**Three connection methods. One intelligent integration. A whole new ecosystem on the horizon.**
+
+**The future of Smart Energy starts here! 🚀**
+
 ## 2.0.9
 - bug fix 
 
