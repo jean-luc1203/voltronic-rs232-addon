@@ -81,6 +81,8 @@ sanitize_transport() {
   case "$v" in
     serial) echo "serial" ;;
     gateway|tcp) echo "tcp" ;;
+    esp32) echo "esp32" ;;
+    disabled) echo "disabled" ;;
     *) echo "serial" ;;
   esac
 }
@@ -482,6 +484,34 @@ export INV1_HOST INV2_HOST INV3_HOST
 export INV1_PORT INV2_PORT INV3_PORT
 export SERIAL_1 SERIAL_2 SERIAL_3
 
+
+# ESP32 S3: independent device, explicit read/write authorization per inverter.
+for n in 1 2 3; do
+  host="$(jq -r --arg k "inv${n}_esp_host" '.[$k] // ""' "$OPTS")"
+  port="$(jq -r --arg k "inv${n}_esp_port" '.[$k] // 18081 | tonumber' "$OPTS" 2>/dev/null || echo 18081)"
+  code="$(jq -r --arg k "inv${n}_esp_code" '.[$k] // ""' "$OPTS")"
+  write_enabled="$(jq -r --arg k "inv${n}_esp_write_enabled" '.[$k] // false | tostring' "$OPTS")"
+  transport_var="INV${n}_TRANSPORT"
+  transport="${!transport_var}"
+  if [ "$transport" = "esp32" ]; then
+    if [[ ! "$host" =~ ^[a-zA-Z0-9.-]+$ ]]; then
+      loge "Inv${n}: ESP32 host invalide (IP LAN ou hostname requis)"; exit 1
+    fi
+    if [[ ! "$port" =~ ^[0-9]+$ ]] || [ "$port" -lt 1 ] || [ "$port" -gt 65535 ]; then
+      loge "Inv${n}: ESP32 port invalide"; exit 1
+    fi
+    if [ "${#code}" -lt 8 ] || [ "${#code}" -gt 32 ]; then
+      loge "Inv${n}: code ESP32 doit comporter 8 à 32 caractères"; exit 1
+    fi
+  fi
+  printf -v "INV${n}_ESP_HOST" '%s' "$host"
+  printf -v "INV${n}_ESP_PORT" '%s' "$port"
+  printf -v "INV${n}_ESP_CODE" '%s' "$code"
+  printf -v "INV${n}_ESP_WRITE_ENABLED" '%s' "$write_enabled"
+  export "INV${n}_ESP_HOST" "INV${n}_ESP_PORT" "INV${n}_ESP_CODE" "INV${n}_ESP_WRITE_ENABLED"
+  logi "INV${n} transport: ${transport}; ESP write enabled=${write_enabled} (credentials redacted)"
+done
+
 # ============================================================
 # NODE-RED MODULES INSTALL
 # ============================================================
@@ -513,6 +543,13 @@ else
   logi "flows.json à jour (v$ADDON_FLOWS_VERSION), conservation des flows utilisateur"
 
 fi
+
+# Physical transport configuration only; never rewrite function logic or wiring.
+for inv in 1 2 3; do
+  transport_var="INV${inv}_TRANSPORT"
+  transport="${!transport_var}"
+  jq --arg inv "$inv" --arg mode "$transport" 'map(if (.name == ("Serial In " + $inv) or .name == ("Serial Out " + $inv) or .name == ("tcp request inv " + $inv)) then if ($mode == "esp32" or $mode == "disabled") then .d = true else del(.d) end else . end)' "$FLOWS" > "$TMP" && mv "$TMP" "$FLOWS" || exit 1
+done
 
 # ============================================================
 # PATCH SERIAL NODES
