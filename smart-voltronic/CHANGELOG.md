@@ -1,3 +1,12 @@
+## [2.1.1] - 2026-12-20
+
+### New Features and Improvements
+
+- Added a learning reset button for each inverter, directly from Home Assistant.
+- Added the ability to select which dashboards are automatically generated from the add-on configuration.
+- Enhanced add-on reliability with the Home Assistant watchdog, enabling automatic restart when a failure is detected.
+- Updated French and English translations.
+
 # 🚀 Smart Voltronic 2.1.0 — A New Era Begins!
 
 A major update bringing new connectivity options, improved reliability and the beginning of a larger Smart Energy ecosystem.
