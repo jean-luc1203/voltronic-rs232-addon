@@ -181,8 +181,14 @@ configuration:
 
   dashboard_output:
     name: "Dashboard generation mode"
-    description: "Choose Lovelace, Premium HTML, both dashboards, or disable automatic dashboard generation."
+    description: "Choose Lovelace, Premium HTML, both, or neither. The following switches select the HTML dashboards. Voltronic Doctor remains independent."
 
+  dashboard_html_flow:
+    name: "Generate HTML Global Flow dashboard"
+    description: "Generate the Voltronic HTML dashboard when HTML or Both is selected."
+  dashboard_html_house:
+    name: "Generate HTML House dashboard"
+    description: "Generate the House HTML dashboard when HTML or Both is selected."
   dashboard_custom_cards_installed:
     name: "Custom dashboard cards installed"
     description: "Enable only if mini-graph-card, apexcharts-card and card-mod are already installed through HACS."
