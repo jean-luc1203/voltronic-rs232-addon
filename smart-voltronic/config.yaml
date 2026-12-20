@@ -22,6 +22,8 @@ map:
 ports:
   1892/tcp: 1892
 
+watchdog: "tcp://[HOST]:[PORT:1892]"
+
 panel_icon: mdi:solar-power
 
 options:
@@ -79,6 +81,8 @@ options:
 
   dashboard_section: "────────── DASHBOARD ──────────"
   dashboard_output: "lovelace"
+  dashboard_html_flow: true
+  dashboard_html_house: true
   dashboard_custom_cards_installed: false
   dashboard_diag_communication: false
   dashboard_language: "en"
@@ -144,6 +148,8 @@ schema:
 
   dashboard_section: str?
   dashboard_output: list(lovelace|html|both|disabled)
+  dashboard_html_flow: bool
+  dashboard_html_house: bool
   dashboard_custom_cards_installed: bool
   dashboard_diag_communication: bool
   dashboard_language: list(en|fr)
